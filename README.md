@@ -22,7 +22,7 @@ by assigning a numerical value to each possible choice of 'rock', 'paper' or 'sc
 
 <img src="./images/cycle.svg" alt="modular arithmetic model" width="400" />
 
-If $h$ is the human choice and $c$ is the computer choice, then $r = ( h - c ) \pmod{3}$ determines who wins; $r = 0$ corresponds to stalemate, $r = 1$ is a human win, and $r = 2$ is a computer win. We can use the modulo operator % to get the true modulo in terms of modular arithmatic as follows: $n \pmod{3} = $ `((n % 3) + 3) % 3`
+If $h$ is the human choice and $c$ is the computer choice, then $r = ( h - c ) \pmod{3}$ determines who wins; $r = 0$ corresponds to stalemate, $r = 1$ is a human win, and $r = 2$ is a computer win. We can use the modulo operator % to get the true modulo in terms of modular arithmatic as follows: $n \pmod{3} =$ `((n % 3) + 3) % 3`
 
 ### Functions
 I've updated my functions as follows
