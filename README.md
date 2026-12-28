@@ -34,5 +34,10 @@ playRound(computerChoice, humanChoice) // converts string choices into integers 
 ```
 
 ### How to improve/reflection
-
 The script doesn't yet account for invalid user inputs for rock, paper, scissors bar the included case-insensitivity. However, the functional structure of the script is more well suited for a future GUI in which the user could select three buttons on the HTML page to pick rock, paper or scissors. 
+
+## UI Plan
+When writing the game logic the most obvious limitation was the lack of any check for bad user inputs in `getHumanChoice()`. Instead of programming checks, we will build a UI for the game so it is played in the browser window instead of the console. The web page will allow the player to pick rock, paper or scissors with interactive buttons on the page. I'll add some basic HTML elements in the page but the rest will be controlled with DOM manipulation in `rps.js`.
+
+### First draft
+I've created a rough UI that lets you play with buttons. When you click one, `playRound()` is called, scores are updated in the UI and the result of the round is appended to a list in the DOM. Next, I need to reformat the `playGame()` function to implement a BO5 format, since at this moment the game never ends.

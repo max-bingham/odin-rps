@@ -1,4 +1,3 @@
-// get computer choice as a string
 function getComputerChoice() {
     // Math.random() returns a random float between 0 and 1
     // We can multiply by 3 to get a random float between 0 and 3 (0.x, 1.x, or 2.x)
@@ -13,7 +12,6 @@ function getComputerChoice() {
     }
 }
 
-// get human choice as a string
 function getHumanChoice() {
     // The prompt() method gives the user an option to input something
     let choice = prompt("rock, paper or scissors?");
@@ -39,38 +37,68 @@ function mod3(n) {
 let computerScore = 0;
 let humanScore = 0;
 
-// Define a function to play a round, its parameters are the human and computer choices and its action is to increment the scores of the player
+// create variables from the buttons, score paragraph and results list
+const rockButton = document.querySelector('#rock');
+const paperButton = document.querySelector("#paper");
+const scissorsButton = document.querySelector("#scissors");
+const score = document.querySelector('#score');
+const results = document.querySelector('#results');
+
+score.textContent = ("Computer: " + computerScore + " - You: " + humanScore);
+
+// calculate winner, display result in UI
 function playRound(computerChoice, humanChoice) {
-    // use getIntChoice() to convert string choices to integers
     let intHumanChoice = getIntChoice(humanChoice);
     let intComputerChoice = getIntChoice(computerChoice);
-    // use mod3() to compute the result
     let result = mod3(intHumanChoice - intComputerChoice);
-    // result 0 <=> stalemate, result 1 <=> human win, result 2 <=> computer win
-    // use string choices to print results
+
+    const resultsItem = document.createElement("li");
+    const resultsText = document.createElement("span");
+    resultsItem.appendChild(resultsText);
+
     if (result === 0) {
-        console.log("Stalemate! You both picked " + computerChoice)
+        resultsText.textContent = ("Stalemate! You both picked " + computerChoice);
+
+        console.log("Stalemate! You both picked " + computerChoice);
     } else if (result === 1) {
-        console.log("You win! " + humanChoice + " beats " + computerChoice)
-        humanScore++
+        resultsText.textContent = ("You win! " + humanChoice + " beats " + computerChoice);
+
+        console.log("You win! " + humanChoice + " beats " + computerChoice);
+        humanScore++;
     } else {
-        console.log("You lose! " + computerChoice + " beats " + humanChoice)
-        computerScore++
+        resultsText.textContent = ("You lose! " + computerChoice + " beats " + humanChoice);
+
+        console.log("You lose! " + computerChoice + " beats " + humanChoice);
+        computerScore++;
     }
+    results.appendChild(resultsItem);
+    score.textContent = ("Computer: " + computerScore + " - You: " + humanScore);
 }
 
+// add event listeners to playRound() on button click
+rockButton.addEventListener('click', (event) => {
+    playRound(getComputerChoice(), "rock");
+});
 
-// Define a function that starts a game of rock, paper, scissors
+paperButton.addEventListener('click', (event) => {
+    playRound(getComputerChoice(), "paper");
+});
+
+scissorsButton.addEventListener('click', (event) => {
+    playRound(getComputerChoice(), "scissors");
+});
+
+// resets scores and plays a bo5, displays scores live
 function playGame() {
     // When the function is called, scores of Computer and Human are assigned to zero
     computerScore = 0;
     humanScore = 0;
 
-    
     // I'll try and use a while loop, playRound() will be called as long as neither scores are equal to 3
     while (computerScore < 3 && humanScore < 3) {
         playRound(getComputerChoice(), getHumanChoice());
-        console.log("Scores - Computer: " + computerScore + ", You: " + humanScore)
+        // score.textContent = ("Computer: " + computerScore + " - You: " + humanScore);
+        console.log("Scores - Computer: " + computerScore + ", You: " + humanScore);
     }
 
     // Once the loop ends, someone has scored 3. We can use that to announce a winner
