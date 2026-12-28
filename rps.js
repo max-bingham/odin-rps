@@ -1,80 +1,72 @@
+// get computer choice as a string
 function getComputerChoice() {
     // Math.random() returns a random float between 0 and 1
     // We can multiply by 3 to get a random float between 0 and 3 (0.x, 1.x, or 2.x)
     // Then we can take the floor Math.floor(float) to get 0, 1 or 2 then use an if statement to assign one of 3 choices to string choice
-    let choice = ""
     let integer = Math.floor(Math.random() * 3)
     if (integer === 0) {
-        choice = "rock";
+        return "rock";
     } else if (integer === 1) {
-        choice = "paper";
+        return "paper";
     } else if (integer === 2) {
-        choice = "scissors";
+        return"scissors";
     }
-    return choice
 }
 
+// get human choice as a string
 function getHumanChoice() {
     // The prompt() method gives the user an option to input something
     let choice = prompt("rock, paper or scissors?");
-    return choice
+    return choice.toLowerCase()
 }
+
+// get string input and return their choice as 0, 1 or 2
+function getIntChoice(string) {
+    if (string === 'rock') {
+        return 0;
+    } else if (string === 'paper') {
+        return 1;
+    } else if (string === 'scissors') {
+        return 2;
+    }
+}
+
+// Define a function that computes the mathematical modulo of n mod 3
+function mod3(n) {
+    return (((n % 3) + 3) % 3)
+}
+
+let computerScore = 0;
+let humanScore = 0;
+
+// Define a function to play a round, its parameters are the human and computer choices and its action is to increment the scores of the player
+function playRound(computerChoice, humanChoice) {
+    // use getIntChoice() to convert string choices to integers
+    let intHumanChoice = getIntChoice(humanChoice);
+    let intComputerChoice = getIntChoice(computerChoice);
+    // use mod3() to compute the result
+    let result = mod3(intHumanChoice - intComputerChoice);
+    // result 0 <=> stalemate, result 1 <=> human win, result 2 <=> computer win
+    // use string choices to print results
+    if (result === 0) {
+        console.log("Stalemate! You both picked " + computerChoice)
+    } else if (result === 1) {
+        console.log("You win! " + humanChoice + " beats " + computerChoice)
+        humanScore++
+    } else {
+        console.log("You lose! " + computerChoice + " beats " + humanChoice)
+        computerScore++
+    }
+}
+
 
 // Define a function that starts a game of rock, paper, scissors
 function playGame() {
-    // When the function is called, scores of Computer and Human are initially assigned to zero
-    let computerScore = 0;
-    let humanScore = 0;
-    
-    // Define a function to play a round, its parameters are the human and computer choices and its action is to increment the scores of the player
-    function playRound(computerChoice, humanChoice) {
-        // In this function we will make the choice parameters case-insensitive
-        let humanChoice2 = humanChoice.toLowerCase();
-        // Define a variable in the function that determines the winner, 1 for computer, 2 for human, 0 for stalemate
-        let winner = 0;
-        // I'll use nested if statements for each possible computerChoice
-        if (computerChoice === "rock") {
-            if (humanChoice2 === "paper") {
-                winner = 2;
-                console.log("You win! " + humanChoice2 + " beats " + computerChoice)
-                humanScore++;
-            } else if (humanChoice2 === "scissors") {
-                winner = 1;
-                console.log("You lose! " + computerChoice + " beats " + humanChoice2)
-                computerScore++;
-            } else {
-                winner = 0;
-                console.log("Stalemate! You both picked " + computerChoice)
-            }
-        } else if (computerChoice === "scissors") {
-            if (humanChoice2 === "rock") {
-                winner = 2;
-                console.log("You win! " + humanChoice2 + " beats " + computerChoice)
-                humanScore++;
-            } else if (humanChoice2 === "paper") {
-                winner = 1;
-                console.log("You lose! " + computerChoice + " beats " + humanChoice2)
-                computerScore++;
-            } else {
-                winner = 0;
-                console.log("Stalemate! You both picked " + computerChoice)
-            }
-        } else if (computerChoice === "paper") {
-            if (humanChoice2 === "scissors") {
-                winner = 2;
-                console.log("You win! " + humanChoice2 + " beats " + computerChoice)
-                humanScore++;
-            } else if (humanChoice2 === "rock") {
-                winner = 1;
-                console.log("You lose! " + computerChoice + " beats " + humanChoice2)
-                computerScore++;
-            } else {
-                winner = 0;
-                console.log("Stalemate! You both picked " + computerChoice)
-            }
-        }
-    }
+    // When the function is called, scores of Computer and Human are assigned to zero
+    computerScore = 0;
+    humanScore = 0;
 
+    
     // I'll try and use a while loop, playRound() will be called as long as neither scores are equal to 3
     while (computerScore < 3 && humanScore < 3) {
         playRound(getComputerChoice(), getHumanChoice());
@@ -83,10 +75,13 @@ function playGame() {
 
     // Once the loop ends, someone has scored 3. We can use that to announce a winner
     if (computerScore === 3) {
-        console.log("You lose! javaScript wins!")
+        console.log("Unlucky mate! javaScript wins!")
     } else {
-        console.log("You win! Congratulations!")
+        console.log("Congratulations! You won!")
     }
+
+    // Tell the user how to play again
+    console.log("Call playGame() to try again!")
 
     // Adding return seems to end the function, that way I can start it again by passing playGame() in the console
     return
