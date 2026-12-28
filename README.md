@@ -41,3 +41,10 @@ When writing the game logic the most obvious limitation was the lack of any chec
 
 ### First draft
 I've created a rough UI that lets you play with buttons. When you click one, `playRound()` is called, scores are updated in the UI and the result of the round is appended to a list in the DOM. Next, I need to reformat the `playGame()` function to implement a BO5 format, since at this moment the game never ends.
+
+### Game format update
+Instead of using `playGame()`, I will make the functionalilty of the buttons contingent of the status of the global score variables. Now, `playRound()` checks the scores after they've been updated, if someone has scored 3 then the buttons lose functionality via
+```js
+button.disabled = true;
+``` 
+the game can be played again by reloading the page. An improvement would be to introduce functionality within the webpage itself to restart the game once someone has won.
